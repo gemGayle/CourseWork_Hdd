@@ -1,0 +1,169 @@
+      0 us | CPU   | Run yyy in syscall.
+      0 us | CPU   | yyy: syscall for 500000 us.
+ 500000 us | FIFO  | Start READ(100), IRQ at 504016 us.
+ 500000 us | CPU   | yyy blocked.
+ 500000 us | CPU   | Run qqq in syscall.
+ 500000 us | CPU   | qqq: syscall for 4016 us.
+ 504016 us | IRQ   | Completed READ(100).
+ 504016 us | CPU   | yyy is ready.
+ 504066 us | CPU   | qqq: syscall for 495984 us.
+1000050 us | FIFO  | Start READ(110), IRQ at 1004066 us.
+1000050 us | CPU   | qqq blocked.
+1000050 us | CPU   | Run yyy in user.
+1000050 us | CPU   | yyy: user for 4016 us.
+1004066 us | IRQ   | Completed READ(110).
+1004066 us | CPU   | qqq is ready.
+1004116 us | CPU   | yyy: user for 15934 us.
+1020050 us | CPU   | Quantum expired for yyy.
+1020050 us | CPU   | Run qqq in user.
+1020050 us | CPU   | qqq: user for 20000 us.
+1040050 us | CPU   | Quantum expired for qqq.
+1040050 us | CPU   | Run yyy in user.
+1040050 us | CPU   | yyy: user for 20000 us.
+1060050 us | CPU   | Quantum expired for yyy.
+1060050 us | CPU   | Run qqq in user.
+1060050 us | CPU   | qqq: user for 20000 us.
+1080050 us | CPU   | Quantum expired for qqq.
+1080050 us | CPU   | Run yyy in user.
+1080050 us | CPU   | yyy: user for 20000 us.
+1100050 us | CPU   | Quantum expired for yyy.
+1100050 us | CPU   | Run qqq in user.
+1100050 us | CPU   | qqq: user for 20000 us.
+1120050 us | CPU   | Quantum expired for qqq.
+1120050 us | CPU   | Run yyy in user.
+1120050 us | CPU   | yyy: user for 20000 us.
+1140050 us | CPU   | Quantum expired for yyy.
+1140050 us | CPU   | Run qqq in user.
+1140050 us | CPU   | qqq: user for 20000 us.
+1160050 us | CPU   | Quantum expired for qqq.
+1160050 us | CPU   | Run yyy in user.
+1160050 us | CPU   | yyy: user for 20000 us.
+1180050 us | CPU   | Quantum expired for yyy.
+1180050 us | CPU   | Run qqq in user.
+1180050 us | CPU   | qqq: user for 20000 us.
+1200050 us | CPU   | Quantum expired for qqq.
+1200050 us | CPU   | Run yyy in user.
+1200050 us | CPU   | yyy: user for 20000 us.
+1220050 us | CPU   | Quantum expired for yyy.
+1220050 us | CPU   | Run qqq in user.
+1220050 us | CPU   | qqq: user for 20000 us.
+1240050 us | CPU   | Quantum expired for qqq.
+1240050 us | CPU   | Run yyy in user.
+1240050 us | CPU   | yyy: user for 20000 us.
+1260050 us | CPU   | Quantum expired for yyy.
+1260050 us | CPU   | Run qqq in user.
+1260050 us | CPU   | qqq: user for 20000 us.
+1280050 us | CPU   | Quantum expired for qqq.
+1280050 us | CPU   | Run yyy in user.
+1280050 us | CPU   | yyy: user for 20000 us.
+1300050 us | CPU   | Quantum expired for yyy.
+1300050 us | CPU   | Run qqq in user.
+1300050 us | CPU   | qqq: user for 20000 us.
+1320050 us | CPU   | Quantum expired for qqq.
+1320050 us | CPU   | Run yyy in user.
+1320050 us | CPU   | yyy: user for 20000 us.
+1340050 us | CPU   | Quantum expired for yyy.
+1340050 us | CPU   | Run qqq in user.
+1340050 us | CPU   | qqq: user for 20000 us.
+1360050 us | CPU   | Quantum expired for qqq.
+1360050 us | CPU   | Run yyy in user.
+1360050 us | CPU   | yyy: user for 20000 us.
+1380050 us | CPU   | Quantum expired for yyy.
+1380050 us | CPU   | Run qqq in user.
+1380050 us | CPU   | qqq: user for 20000 us.
+1400050 us | CPU   | Quantum expired for qqq.
+1400050 us | CPU   | Run yyy in user.
+1400050 us | CPU   | yyy: user for 20000 us.
+1420050 us | CPU   | Quantum expired for yyy.
+1420050 us | CPU   | Run qqq in user.
+1420050 us | CPU   | qqq: user for 20000 us.
+1440050 us | CPU   | Quantum expired for qqq.
+1440050 us | CPU   | Run yyy in user.
+1440050 us | CPU   | yyy: user for 20000 us.
+1460050 us | CPU   | Quantum expired for yyy.
+1460050 us | CPU   | Run qqq in user.
+1460050 us | CPU   | qqq: user for 20000 us.
+1480050 us | CPU   | Quantum expired for qqq.
+1480050 us | CPU   | Run yyy in user.
+1480050 us | CPU   | yyy: user for 20000 us.
+1500050 us | CPU   | Quantum expired for yyy.
+1500050 us | CPU   | Run qqq in user.
+1500050 us | CPU   | qqq: user for 20000 us.
+1520050 us | CPU   | Quantum expired for qqq.
+1520050 us | CPU   | Run yyy in user.
+1520050 us | CPU   | yyy: user for 20000 us.
+1540050 us | CPU   | Quantum expired for yyy.
+1540050 us | CPU   | Run qqq in user.
+1540050 us | CPU   | qqq: user for 20000 us.
+1560050 us | CPU   | Quantum expired for qqq.
+1560050 us | CPU   | Run yyy in user.
+1560050 us | CPU   | yyy: user for 20000 us.
+1580050 us | CPU   | Quantum expired for yyy.
+1580050 us | CPU   | Run qqq in user.
+1580050 us | CPU   | qqq: user for 20000 us.
+1600050 us | CPU   | Quantum expired for qqq.
+1600050 us | CPU   | Run yyy in user.
+1600050 us | CPU   | yyy: user for 20000 us.
+1620050 us | CPU   | Quantum expired for yyy.
+1620050 us | CPU   | Run qqq in user.
+1620050 us | CPU   | qqq: user for 20000 us.
+1640050 us | CPU   | Quantum expired for qqq.
+1640050 us | CPU   | Run yyy in user.
+1640050 us | CPU   | yyy: user for 20000 us.
+1660050 us | CPU   | Quantum expired for yyy.
+1660050 us | CPU   | Run qqq in user.
+1660050 us | CPU   | qqq: user for 20000 us.
+1680050 us | CPU   | Quantum expired for qqq.
+1680050 us | CPU   | Run yyy in user.
+1680050 us | CPU   | yyy: user for 20000 us.
+1700050 us | CPU   | Quantum expired for yyy.
+1700050 us | CPU   | Run qqq in user.
+1700050 us | CPU   | qqq: user for 20000 us.
+1720050 us | CPU   | Quantum expired for qqq.
+1720050 us | CPU   | Run yyy in user.
+1720050 us | CPU   | yyy: user for 20000 us.
+1740050 us | CPU   | Quantum expired for yyy.
+1740050 us | CPU   | Run qqq in user.
+1740050 us | CPU   | qqq: user for 20000 us.
+1760050 us | CPU   | Quantum expired for qqq.
+1760050 us | CPU   | Run yyy in user.
+1760050 us | CPU   | yyy: user for 20000 us.
+1780050 us | CPU   | Quantum expired for yyy.
+1780050 us | CPU   | Run qqq in user.
+1780050 us | CPU   | qqq: user for 20000 us.
+1800050 us | CPU   | Quantum expired for qqq.
+1800050 us | CPU   | Run yyy in user.
+1800050 us | CPU   | yyy: user for 20000 us.
+1820050 us | CPU   | Quantum expired for yyy.
+1820050 us | CPU   | Run qqq in user.
+1820050 us | CPU   | qqq: user for 20000 us.
+1840050 us | CPU   | Quantum expired for qqq.
+1840050 us | CPU   | Run yyy in user.
+1840050 us | CPU   | yyy: user for 20000 us.
+1860050 us | CPU   | Quantum expired for yyy.
+1860050 us | CPU   | Run qqq in user.
+1860050 us | CPU   | qqq: user for 20000 us.
+1880050 us | CPU   | Quantum expired for qqq.
+1880050 us | CPU   | Run yyy in user.
+1880050 us | CPU   | yyy: user for 20000 us.
+1900050 us | CPU   | Quantum expired for yyy.
+1900050 us | CPU   | Run qqq in user.
+1900050 us | CPU   | qqq: user for 20000 us.
+1920050 us | CPU   | Quantum expired for qqq.
+1920050 us | CPU   | Run yyy in user.
+1920050 us | CPU   | yyy: user for 20000 us.
+1940050 us | CPU   | Quantum expired for yyy.
+1940050 us | CPU   | Run qqq in user.
+1940050 us | CPU   | qqq: user for 20000 us.
+1960050 us | CPU   | Quantum expired for qqq.
+1960050 us | CPU   | Run yyy in user.
+1960050 us | CPU   | yyy: user for 20000 us.
+1980050 us | CPU   | Quantum expired for yyy.
+1980050 us | CPU   | Run qqq in user.
+1980050 us | CPU   | qqq: user for 20000 us.
+2000050 us | CPU   | qqq exited.
+2000050 us | CPU   | Run yyy in user.
+2000050 us | CPU   | yyy: user for 50 us.
+2000100 us | CPU   | yyy exited.
+2000100 us | CACHE | Release clean buffer 6 for sector 100.
+2000100 us | CACHE | Release clean buffer 5 for sector 110.

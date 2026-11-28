@@ -1,0 +1,11 @@
+      0 us | CPU   | Run yyy in syscall.
+      0 us | CPU   | yyy: syscall for 150 us.
+    150 us | FIFO  | Start READ(100), IRQ at 4166 us.
+    150 us | CPU   | yyy blocked.
+    150 us | CPU   | Idle for 4016 us.
+   4166 us | IRQ   | Completed READ(100).
+   4166 us | CPU   | yyy is ready.
+   4216 us | CPU   | Run yyy in user.
+   4216 us | CPU   | yyy: user for 7000 us.
+  11216 us | CPU   | yyy exited.
+  11216 us | CACHE | Release clean buffer 6 for sector 100.

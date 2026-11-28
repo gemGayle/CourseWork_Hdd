@@ -1,0 +1,10 @@
+# Py
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# PyCharm
+.idea/
+
+
