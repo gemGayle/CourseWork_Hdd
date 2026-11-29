@@ -76,8 +76,9 @@ def simulate(scenario: dict) -> list:
         journal.append(f"{now:>7} us | {component:<5} | {message}")
 
     def start_disk():
-        deadline = disk.start_read(now)
-        log("FIFO", f"Start READ({disk.active_sector}), IRQ at {deadline} us.")
+        deadline = disk.start_io(now)
+        operation, sector = disk.active_req
+        log("FIFO", f"Start {operation}({sector}), IRQ at {deadline} us.")
         return deadline
 
     def enter_user(process):
@@ -86,8 +87,8 @@ def simulate(scenario: dict) -> list:
 
     while current is not None or ready or irq_at is not None:
         if irq_at == now:
-            sector = disk.finish_read()
-            log("IRQ", f"Completed READ({sector})")
+            operation, sector = disk.finish_io()
+            log("IRQ", f"Completed {operation}({sector})")
 
             lru.add_loaded(sector)
             log("CACHE", f"Loaded sector {sector}: {lru}")
@@ -205,7 +206,7 @@ def simulate(scenario: dict) -> list:
 
             buffers[sector] = buffer_id
             waiting[sector] = [current]
-            disk.enqueue_read(sector)
+            disk.enqueue_io("READ", sector)
 
             if irq_at is None:
                 irq_at = start_disk()
