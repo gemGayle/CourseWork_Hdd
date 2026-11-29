@@ -17,9 +17,10 @@ lru_clean_eviction = "lru_clean_eviction.json"
 wait_for_buffer = "wait_for_buffer.json"
 
 dirty_eviction = "dirty_eviction.json"
+three_reads_fifo = "three_reads_fifo.json"
 
 PROJECT_DIR = Path(__file__).resolve().parent
-SCENARIO_FILE = PROJECT_DIR / "scenarios" / mixed_read_write
+SCENARIO_FILE = PROJECT_DIR / "scenarios" / three_reads_fifo
 
 def main():
     with SCENARIO_FILE.open(encoding="utf-8") as file:

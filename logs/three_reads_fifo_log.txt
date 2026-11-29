@@ -1,0 +1,39 @@
+      0 us | CPU   | Run yyy in new.
+      0 us | CPU   | yyy invokes read(100).
+      0 us | CPU   | yyy: syscall for 150 us.
+    150 us | FIFO  | Start READ(100), IRQ at 4166 us.
+    150 us | CPU   | yyy blocked.
+    150 us | CPU   | Run qqq in new.
+    150 us | CPU   | qqq invokes read(110).
+    150 us | CPU   | qqq: syscall for 150 us.
+    300 us | CPU   | qqq blocked.
+    300 us | CPU   | Run eee in new.
+    300 us | CPU   | eee invokes read(1500).
+    300 us | CPU   | eee: syscall for 150 us.
+    450 us | CPU   | eee blocked.
+    450 us | CPU   | Idle for 3716 us.
+   4166 us | IRQ   | Completed READ(100).
+   4166 us | CACHE | Loaded sector 100: left=[100], right=[]
+   4166 us | CPU   | yyy is ready.
+   4216 us | FIFO  | Start READ(110), IRQ at 8232 us.
+   4216 us | CPU   | Run yyy in loaded.
+   4216 us | CPU   | yyy: user for 4016 us.
+   8232 us | IRQ   | Completed READ(110).
+   8232 us | CACHE | Loaded sector 110: left=[110, 100], right=[]
+   8232 us | CPU   | qqq is ready.
+   8282 us | FIFO  | Start READ(1500), IRQ at 13798 us.
+   8282 us | CPU   | yyy: user for 2984 us.
+  11266 us | CPU   | yyy exited.
+  11266 us | CPU   | Run qqq in loaded.
+  11266 us | CPU   | qqq: user for 2532 us.
+  13798 us | IRQ   | Completed READ(1500).
+  13798 us | CACHE | Loaded sector 1500: left=[1500, 110, 100], right=[]
+  13798 us | CPU   | eee is ready.
+  13848 us | CPU   | qqq: user for 4468 us.
+  18316 us | CPU   | qqq exited.
+  18316 us | CPU   | Run eee in loaded.
+  18316 us | CPU   | eee: user for 7000 us.
+  25316 us | CPU   | eee exited.
+  25316 us | CACHE | Release clean buffer 6 for sector 100
+  25316 us | CACHE | Release clean buffer 5 for sector 110
+  25316 us | CACHE | Release clean buffer 4 for sector 1500
