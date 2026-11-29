@@ -7,15 +7,16 @@ from scheduler import simulate
 read_100 = "read_100.json"
 repeat_read_100 = "repeat_read_100.json"
 two_read_100 = "two_read_100.json"
-
 slow_cpu = "slow_cpu.json"
+
+write_100 = "write_100.json"
 
 lru_segments = "lru_segments.json"
 lru_clean_eviction = "lru_clean_eviction.json"
 wait_for_buffer = "wait_for_buffer.json"
 
 PROJECT_DIR = Path(__file__).resolve().parent
-SCENARIO_FILE = PROJECT_DIR / "scenarios" / wait_for_buffer
+SCENARIO_FILE = PROJECT_DIR / "scenarios" / write_100
 
 def main():
     with SCENARIO_FILE.open(encoding="utf-8") as file:

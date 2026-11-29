@@ -1,0 +1,35 @@
+      0 us | CPU   | Run yyy in syscall.
+      0 us | CPU   | yyy: syscall for 150 us.
+    150 us | FIFO  | Start READ(100), IRQ at 4166 us.
+    150 us | CPU   | yyy blocked.
+    150 us | CPU   | Idle for 4016 us.
+   4166 us | IRQ   | Completed READ(100)
+   4166 us | CACHE | Loaded sector 100: left=[100], right=[]
+   4166 us | CPU   | yyy is ready
+   4216 us | CPU   | Run yyy in user.
+   4216 us | CPU   | yyy: user for 7000 us.
+  11216 us | CPU   | yyy finished processing sector 100.
+  11216 us | CPU   | yyy invokes read(100).
+  11216 us | CPU   | yyy: syscall for 150 us.
+  11366 us | CACHE | Hit for yyy, sector 100: left=[], right=[100]
+  11366 us | CPU   | yyy: user for 7000 us.
+  18366 us | CPU   | yyy finished processing sector 100.
+  18366 us | CPU   | yyy invokes read(110).
+  18366 us | CPU   | yyy: syscall for 150 us.
+  18516 us | FIFO  | Start READ(110), IRQ at 22532 us.
+  18516 us | CPU   | yyy blocked.
+  18516 us | CPU   | Idle for 4016 us.
+  22532 us | IRQ   | Completed READ(110)
+  22532 us | CACHE | Loaded sector 110: left=[110], right=[100]
+  22532 us | CPU   | yyy is ready
+  22582 us | CPU   | Run yyy in user.
+  22582 us | CPU   | yyy: user for 7000 us.
+  29582 us | CPU   | yyy finished processing sector 110.
+  29582 us | CPU   | yyy invokes read(110).
+  29582 us | CPU   | yyy: syscall for 150 us.
+  29732 us | CACHE | Hit for yyy, sector 110: left=[100], right=[110]
+  29732 us | CPU   | yyy: user for 7000 us.
+  36732 us | CPU   | yyy finished processing sector 110.
+  36732 us | CPU   | yyy exited.
+  36732 us | CACHE | Release clean buffer 6 for sector 100.
+  36732 us | CACHE | Release clean buffer 5 for sector 110.
