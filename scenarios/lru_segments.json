@@ -1,0 +1,28 @@
+{
+  "process": {
+    "name": "yyy",
+    "operations": [
+      ["read", 100],
+      ["read", 100],
+      ["read", 110],
+      ["read", 110]
+    ]
+  },
+  "system": {
+    "buffers": 7,
+    "syscall_read_us": 150,
+    "interrupt_us": 50,
+    "after_read_us": 7000,
+    "right_segment_size": 1
+  },
+  "disk": {
+    "strategy": "FIFO",
+    "tracks": 10,
+    "sectors_per_track": 500,
+    "init_track": 0,
+    "track_seek_us": 500,
+    "rewind_seek_us": 10,
+    "rotation_delay_us": 4000,
+    "sector_access_us": 16
+  }
+}

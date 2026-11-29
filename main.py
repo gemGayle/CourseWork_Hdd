@@ -5,15 +5,29 @@ from scheduler import simulate
 
 #Scenarios
 read_100 = "read_100.json"
+repeat_read_100 = "repeat_read_100.json"
+lru_segments = "lru_segments.json"
 two_read_100 = "two_read_100.json"
 slow_cpu = "slow_cpu.json"
 
+
 PROJECT_DIR = Path(__file__).resolve().parent
-SCENARIO_FILE = PROJECT_DIR / "scenarios" / two_read_100
+SCENARIO_FILE = PROJECT_DIR / "scenarios" / lru_segments
 
 def main():
     with SCENARIO_FILE.open(encoding="utf-8") as file:
         scenario = json.load(file)
+
+    print("Scenario:", SCENARIO_FILE.resolve())
+
+    processes = scenario.get("processes")
+    if processes is None:
+        processes = [scenario["process"]]
+
+    for process in processes:
+        print("Operations:", process["name"], process["operations"])
+
+    print("Right segment size:", scenario["system"].get("right_segment_size"))
 
     journal = simulate(scenario)
     report = "\n".join(journal) + "\n"
@@ -21,6 +35,7 @@ def main():
     print(report, end="")
 
     log_file = PROJECT_DIR / "logs" / f"{SCENARIO_FILE.stem}_log.txt"
+    log_file.parent.mkdir(exist_ok=True)
     log_file.write_text(report, encoding="utf-8")
 
 
