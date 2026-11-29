@@ -6,13 +6,16 @@ from scheduler import simulate
 #Scenarios
 read_100 = "read_100.json"
 repeat_read_100 = "repeat_read_100.json"
-lru_segments = "lru_segments.json"
 two_read_100 = "two_read_100.json"
+
 slow_cpu = "slow_cpu.json"
 
+lru_segments = "lru_segments.json"
+lru_clean_eviction = "lru_clean_eviction.json"
+wait_for_buffer = "wait_for_buffer.json"
 
 PROJECT_DIR = Path(__file__).resolve().parent
-SCENARIO_FILE = PROJECT_DIR / "scenarios" / lru_segments
+SCENARIO_FILE = PROJECT_DIR / "scenarios" / wait_for_buffer
 
 def main():
     with SCENARIO_FILE.open(encoding="utf-8") as file:
@@ -27,6 +30,7 @@ def main():
     for process in processes:
         print("Operations:", process["name"], process["operations"])
 
+    print("Buffer count:", scenario["system"]["buffers"])
     print("Right segment size:", scenario["system"].get("right_segment_size"))
 
     journal = simulate(scenario)

@@ -21,5 +21,12 @@ class SegmentedLRU:
             demoted = self.right.pop()
             self.left.insert(0, demoted)
 
+    def pop_victim(self):
+        #choose and delete last sector of left segment
+        if not self.left:
+            return None
+
+        return self.left.pop()
+
     def __str__(self):
         return f"left={self.left}, right={self.right}"

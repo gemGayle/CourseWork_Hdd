@@ -68,6 +68,7 @@ def simulate(scenario: dict) -> list:
 
     buffers = {}
     waiting = {}
+    buffer_waiters = deque()
     free_buffers = list(range(buffer_count))
     journal = []
 
@@ -102,6 +103,11 @@ def simulate(scenario: dict) -> list:
 
                 ready.append(process)
                 log("CPU",f"{process.name} is ready")
+
+            while buffer_waiters:
+                process = buffer_waiters.popleft()
+                ready.append(process)
+                log("CPU", f"{process.name} ready to retry buffer allocation")
 
             cost = system["interrupt_us"]
             now += cost
@@ -178,19 +184,34 @@ def simulate(scenario: dict) -> list:
             enter_user(current)
             continue
 
+
         else:
-            if not free_buffers:
-                raise ValueError("This scenario needs buffer eviction (stage 3).")
+            if free_buffers:
+                buffer_id = free_buffers.pop()
 
-            buffers[sector] = free_buffers.pop()
+            else:
+                victim = lru.pop_victim()
+
+                if victim is None:
+                    buffer_waiters.append(current)
+                    log("CACHE", f"{current.name} waits for available buffer")
+                    current = None
+                    continue
+
+                buffer_id = buffers.pop(victim)
+
+                log("CACHE",f"Evict clean sector {victim}; "
+                            f"reuse buffer {buffer_id} for sector {sector}")
+
+            buffers[sector] = buffer_id
             waiting[sector] = [current]
-
             disk.enqueue_read(sector)
 
             if irq_at is None:
                 irq_at = start_disk()
 
         log("CPU", f"{current.name} blocked.")
+
         current = None
 
     for sector, buffer_id in buffers.items():
