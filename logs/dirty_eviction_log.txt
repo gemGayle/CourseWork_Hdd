@@ -1,0 +1,97 @@
+      0 us | CPU   | Run yyy in new.
+      0 us | CPU   | yyy: prepare for 7000 us.
+   7000 us | CPU   | yyy invokes write(100).
+   7000 us | CPU   | yyy: syscall for 150 us.
+   7150 us | FIFO  | Start READ(100), IRQ at 11166 us.
+   7150 us | CPU   | yyy blocked.
+   7150 us | CPU   | Idle for 4016 us.
+  11166 us | IRQ   | Completed READ(100).
+  11166 us | CACHE | Loaded sector 100: left=[100], right=[]
+  11166 us | CPU   | yyy is ready.
+  11216 us | CPU   | Run yyy in loaded.
+  11216 us | CACHE | yyy modified sector 100: dirty.
+  11216 us | CPU   | yyy invokes read(110).
+  11216 us | CPU   | yyy: syscall for 150 us.
+  11366 us | FIFO  | Start READ(110), IRQ at 15382 us.
+  11366 us | CPU   | yyy blocked.
+  11366 us | CPU   | Idle for 4016 us.
+  15382 us | IRQ   | Completed READ(110).
+  15382 us | CACHE | Loaded sector 110: left=[110, 100], right=[]
+  15382 us | CPU   | yyy is ready.
+  15432 us | CPU   | Run yyy in loaded.
+  15432 us | CPU   | yyy: user for 7000 us.
+  22432 us | CPU   | yyy invokes read(120).
+  22432 us | CPU   | yyy: syscall for 150 us.
+  22582 us | FIFO  | Start READ(120), IRQ at 26598 us.
+  22582 us | CPU   | yyy blocked.
+  22582 us | CPU   | Idle for 4016 us.
+  26598 us | IRQ   | Completed READ(120).
+  26598 us | CACHE | Loaded sector 120: left=[120, 110, 100], right=[]
+  26598 us | CPU   | yyy is ready.
+  26648 us | CPU   | Run yyy in loaded.
+  26648 us | CPU   | yyy: user for 7000 us.
+  33648 us | CPU   | yyy invokes read(130).
+  33648 us | CPU   | yyy: syscall for 150 us.
+  33798 us | FIFO  | Start READ(130), IRQ at 37814 us.
+  33798 us | CPU   | yyy blocked.
+  33798 us | CPU   | Idle for 4016 us.
+  37814 us | IRQ   | Completed READ(130).
+  37814 us | CACHE | Loaded sector 130: left=[130, 120, 110, 100], right=[]
+  37814 us | CPU   | yyy is ready.
+  37864 us | CPU   | Run yyy in loaded.
+  37864 us | CPU   | yyy: user for 7000 us.
+  44864 us | CPU   | yyy invokes read(140).
+  44864 us | CPU   | yyy: syscall for 150 us.
+  45014 us | FIFO  | Start READ(140), IRQ at 49030 us.
+  45014 us | CPU   | yyy blocked.
+  45014 us | CPU   | Idle for 4016 us.
+  49030 us | IRQ   | Completed READ(140).
+  49030 us | CACHE | Loaded sector 140: left=[140, 130, 120, 110, 100], right=[]
+  49030 us | CPU   | yyy is ready.
+  49080 us | CPU   | Run yyy in loaded.
+  49080 us | CPU   | yyy: user for 7000 us.
+  56080 us | CPU   | yyy invokes read(150).
+  56080 us | CPU   | yyy: syscall for 150 us.
+  56230 us | FIFO  | Start READ(150), IRQ at 60246 us.
+  56230 us | CPU   | yyy blocked.
+  56230 us | CPU   | Idle for 4016 us.
+  60246 us | IRQ   | Completed READ(150).
+  60246 us | CACHE | Loaded sector 150: left=[150, 140, 130, 120, 110, 100], right=[]
+  60246 us | CPU   | yyy is ready.
+  60296 us | CPU   | Run yyy in loaded.
+  60296 us | CPU   | yyy: user for 7000 us.
+  67296 us | CPU   | yyy invokes read(160).
+  67296 us | CPU   | yyy: syscall for 150 us.
+  67446 us | FIFO  | Start READ(160), IRQ at 71462 us.
+  67446 us | CPU   | yyy blocked.
+  67446 us | CPU   | Idle for 4016 us.
+  71462 us | IRQ   | Completed READ(160).
+  71462 us | CACHE | Loaded sector 160: left=[160, 150, 140, 130, 120, 110, 100], right=[]
+  71462 us | CPU   | yyy is ready.
+  71512 us | CPU   | Run yyy in loaded.
+  71512 us | CPU   | yyy: user for 7000 us.
+  78512 us | CPU   | yyy: prepare for 7000 us.
+  85512 us | CPU   | yyy invokes write(170).
+  85512 us | CPU   | yyy: syscall for 150 us.
+  85662 us | CACHE | Evict dirty sector 100 before loading 170
+  85662 us | FIFO  | Start WRITE(100), IRQ at 89678 us.
+  85662 us | CPU   | yyy blocked.
+  85662 us | CPU   | Idle for 4016 us.
+  89678 us | IRQ   | Completed WRITE(100).
+  89728 us | FIFO  | Start READ(170), IRQ at 93744 us.
+  89728 us | CPU   | Idle for 4016 us.
+  93744 us | IRQ   | Completed READ(170).
+  93744 us | CACHE | Loaded sector 170: left=[170, 160, 150, 140, 130, 120, 110], right=[]
+  93744 us | CPU   | yyy is ready.
+  93794 us | CPU   | Run yyy in loaded.
+  93794 us | CACHE | yyy modified sector 170: dirty.
+  93794 us | CPU   | yyy exited.
+  93794 us | CACHE | Release clean buffer 5 for sector 110
+  93794 us | CACHE | Release clean buffer 4 for sector 120
+  93794 us | CACHE | Release clean buffer 3 for sector 130
+  93794 us | CACHE | Release clean buffer 2 for sector 140
+  93794 us | CACHE | Release clean buffer 1 for sector 150
+  93794 us | CACHE | Release clean buffer 0 for sector 160
+  93794 us | FIFO  | Start WRITE(170), IRQ at 97810 us.
+  97810 us | IRQ   | Completed WRITE(170)
+  97860 us | CACHE | Release buffer 6 for sector 170

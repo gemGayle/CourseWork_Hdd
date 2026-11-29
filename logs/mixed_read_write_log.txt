@@ -1,0 +1,29 @@
+      0 us | CPU   | Run yyy in new.
+      0 us | CPU   | yyy invokes read(100).
+      0 us | CPU   | yyy: syscall for 150 us.
+    150 us | FIFO  | Start READ(100), IRQ at 4166 us.
+    150 us | CPU   | yyy blocked.
+    150 us | CPU   | Run qqq in new.
+    150 us | CPU   | qqq: prepare for 4016 us.
+   4166 us | IRQ   | Completed READ(100).
+   4166 us | CACHE | Loaded sector 100: left=[100], right=[]
+   4166 us | CPU   | yyy is ready.
+   4216 us | CPU   | qqq: prepare for 2984 us.
+   7200 us | CPU   | qqq invokes write(1000).
+   7200 us | CPU   | qqq: syscall for 150 us.
+   7350 us | FIFO  | Start READ(1000), IRQ at 12366 us.
+   7350 us | CPU   | qqq blocked.
+   7350 us | CPU   | Run yyy in loaded.
+   7350 us | CPU   | yyy: user for 5016 us.
+  12366 us | IRQ   | Completed READ(1000).
+  12366 us | CACHE | Loaded sector 1000: left=[1000, 100], right=[]
+  12366 us | CPU   | qqq is ready.
+  12416 us | CPU   | yyy: user for 1984 us.
+  14400 us | CPU   | yyy exited.
+  14400 us | CPU   | Run qqq in loaded.
+  14400 us | CACHE | qqq modified sector 1000: dirty.
+  14400 us | CPU   | qqq exited.
+  14400 us | CACHE | Release clean buffer 6 for sector 100
+  14400 us | FIFO  | Start WRITE(1000), IRQ at 18416 us.
+  18416 us | IRQ   | Completed WRITE(1000)
+  18466 us | CACHE | Release buffer 5 for sector 1000
