@@ -11,13 +11,16 @@ class Disk: #characteristics
     rewind_seek_us: int
     rotation_delay_us: int
     sector_access_us: int
+    track_read_max: int = 1
 
+''' FIFO - block '''
 class FifoDisk: #curr state
     def __init__(self, config: Disk):
         self.config = config #json disc params
         self.cur_track = config.init_track
         self.queue = deque()
         self.active_req = None
+
 
     def enqueue_io(self, operation: str, sector: int):
         if operation not in ("READ", "WRITE"):
@@ -48,6 +51,9 @@ class FifoDisk: #curr state
 
         return min(direct_time, via_edge_time)
 
+    def next_request(self):
+        return self.queue.popleft()
+
     def start_io(self, now_us: int) -> int:
         if self.active_req is not None:
             raise RuntimeError("Disk already active.")
@@ -55,7 +61,7 @@ class FifoDisk: #curr state
         if not self.queue:
             raise RuntimeError("Disk queue is empty")
 
-        self.active_req = self.queue.popleft()
+        self.active_req = self.next_request()
         _, sector = self.active_req
 
         target_track = sector // self.config.sectors_per_track
@@ -72,3 +78,62 @@ class FifoDisk: #curr state
         self.active_req = None
 
         return operation, sector
+
+''' LOOK - block '''
+class LookDisk(FifoDisk):
+    def __init__(self, config: Disk):
+        super().__init__(config)
+
+        if config.track_read_max < 1:
+            raise ValueError("track_read_max must be positive.")
+
+        self.direction = 1
+        self.last_sector = config.init_track * config.sectors_per_track
+        self.track_run = 0
+
+    def next_request(self):
+        size = self.config.sectors_per_track
+
+        # look req by sector number in the current direction
+        requests = sorted(
+            self.queue,
+            key=lambda req: req[1],
+            reverse=self.direction < 0
+        )
+
+        # after reachin the limit, can serve another track
+        if self.track_run >= self.config.track_read_max:
+            other_tracks = [
+                req for req in requests
+                if req[1] // size != self.cur_track
+            ]
+
+            if other_tracks:
+                requests = other_tracks
+
+        for req in requests:
+            if (req[1] - self.last_sector) * self.direction >= 0:
+                chosen = req
+                break
+        else:
+            # No more reqs available in the current direction
+            low = min(requests, key=lambda req: req[1])
+            high = max(requests, key=lambda req: req[1])
+
+            chosen = min((low, high), key=lambda req: self.seek_time(req[1] // size))
+
+            if low[1] != high[1]:
+                self.direction = 1 if chosen == low else -1
+            elif chosen[1] != self.last_sector:
+                self.direction = 1 if chosen[1] > self.last_sector else -1
+
+        self.queue.remove(chosen)
+
+        sector = chosen[1]
+        if sector // size == self.cur_track:
+            self.track_run += 1
+        else:
+            self.track_run = 1
+
+        self.last_sector = sector
+        return chosen

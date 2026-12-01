@@ -2,7 +2,7 @@ from collections import deque
 from dataclasses import dataclass
 from cache import SegmentedLRU
 
-from disk import Disk, FifoDisk
+from disk import Disk, FifoDisk, LookDisk
 
 @dataclass
 class Process:
@@ -24,11 +24,19 @@ class Process:
 def simulate(scenario: dict) -> list:
     system = scenario["system"]
     config = Disk(**scenario["disk"])
-    disk = FifoDisk(config)
+
+    if config.strategy == "FIFO":
+        disk = FifoDisk(config)
+    elif config.strategy == "LOOK":
+        disk = LookDisk(config)
+    else:
+        raise ValueError(f"Unknown disk strategy: {config.strategy}")
+
+    print(f"Driver: {type(disk).__name__}, track_read_max: {config.track_read_max}")
 
     quantum = system.get("quantum_us", 20000)
-    if config.strategy != "FIFO" or quantum <= 0:
-        raise ValueError("Expected FIFO and positive quantum.")
+    if quantum <= 0:
+        raise ValueError("Quantum must be positive.")
 
     specs = scenario.get("processes")
     if specs is None:
@@ -81,7 +89,7 @@ def simulate(scenario: dict) -> list:
     def start_disk():
         deadline = disk.start_io(now)
         operation, sector = disk.active_req
-        log("FIFO", f"Start {operation}({sector}), IRQ at {deadline} us.")
+        log(config.strategy, f"Start {operation}({sector}), IRQ at {deadline} us.")
         return deadline
 
     def finish_operation(process):

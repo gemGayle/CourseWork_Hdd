@@ -1,0 +1,37 @@
+{
+  "processes": [
+    {
+      "name": "yyy",
+      "operations": [["read", 100]]
+    },
+    {
+      "name": "qqq",
+      "operations": [["read", 110]]
+    },
+    {
+      "name": "eee",
+      "operations": [["read", 1500]]
+    }
+  ],
+  "system": {
+    "buffers": 7,
+    "right_segment_size": 2,
+    "syscall_read_us": 150,
+    "syscall_write_us": 150,
+    "interrupt_us": 50,
+    "quantum_us": 20000,
+    "before_write_us": 7000,
+    "after_read_us": 7000
+  },
+  "disk": {
+    "strategy": "LOOK",
+    "track_read_max": 2,
+    "tracks": 10,
+    "sectors_per_track": 500,
+    "init_track": 0,
+    "track_seek_us": 500,
+    "rewind_seek_us": 10,
+    "rotation_delay_us": 4000,
+    "sector_access_us": 16
+  }
+}
