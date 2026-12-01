@@ -11,6 +11,7 @@ slow_cpu = "slow_cpu.json"
 
 write_100 = "write_100.json"
 mixed_read_write = "mixed_read_write.json"
+shared_write_read_100 = "shared_write_read_100.json"
 
 lru_segments = "lru_segments.json"
 lru_clean_eviction = "lru_clean_eviction.json"
@@ -23,7 +24,7 @@ three_reads_look_1 = "three_reads_look_1.json"
 three_reads_look_2 = "three_reads_look_2.json"
 
 PROJECT_DIR = Path(__file__).resolve().parent
-SCENARIO_FILE = PROJECT_DIR / "scenarios" / three_reads_look_2
+SCENARIO_FILE = PROJECT_DIR / "scenarios" / shared_write_read_100
 
 def main():
     with SCENARIO_FILE.open(encoding="utf-8") as file:
