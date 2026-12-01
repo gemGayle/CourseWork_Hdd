@@ -18,6 +18,7 @@ lru_clean_eviction = "lru_clean_eviction.json"
 wait_for_buffer = "wait_for_buffer.json"
 
 dirty_eviction = "dirty_eviction.json"
+shared_dirty_one_buffer = "shared_dirty_one_buffer.json"
 
 three_reads_fifo = "three_reads_fifo.json"
 three_reads_look_1 = "three_reads_look_1.json"
@@ -28,12 +29,15 @@ five_reads_look = "five_reads_look.json"
 
 nlook_two_queues = "nlook_two_queues.json"
 nlook_slow_cpu = "nlook_slow_cpu.json"
+nlook_slow_disk = "nlook_slow_disk.json"
 
 cache_right_0 = "cache_right_0.json"
 cache_right_1 = "cache_right_1.json"
 
 PROJECT_DIR = Path(__file__).resolve().parent
-SCENARIO_FILE = PROJECT_DIR / "scenarios" / cache_right_1
+
+# Change scenario
+SCENARIO_FILE = PROJECT_DIR / "scenarios" / shared_dirty_one_buffer
 
 def main():
     with SCENARIO_FILE.open(encoding="utf-8") as file:

@@ -1,0 +1,50 @@
+      0 us | CPU   | Run yyy in new.
+      0 us | CPU   | yyy: prepare for 7000 us.
+   7000 us | CPU   | yyy invokes write(100).
+   7000 us | CPU   | yyy: syscall for 150 us.
+   7150 us | FIFO  | Start READ(100), IRQ at 11166 us.
+   7150 us | CPU   | yyy blocked.
+   7150 us | CPU   | Run qqq in new.
+   7150 us | CPU   | qqq invokes read(100).
+   7150 us | CPU   | qqq: syscall for 150 us.
+   7300 us | CACHE | qqq waits for existing READ(100)
+   7300 us | CPU   | qqq blocked.
+   7300 us | CPU   | Run eee in new.
+   7300 us | CPU   | eee invokes read(110).
+   7300 us | CPU   | eee: syscall for 150 us.
+   7450 us | CACHE | eee waits for an available buffer
+   7450 us | CPU   | Idle for 3716 us.
+  11166 us | IRQ   | Completed READ(100).
+  11166 us | CACHE | Loaded sector 100: left=[100], right=[]
+  11166 us | CPU   | yyy is ready.
+  11166 us | CPU   | qqq is ready.
+  11216 us | CPU   | Run yyy in loaded.
+  11216 us | CACHE | yyy modified sector 100: dirty.
+  11216 us | CPU   | yyy exited.
+  11216 us | CPU   | Run qqq in resume.
+  11216 us | CACHE | Hit for qqq, sector 100: left=[100], right=[]
+  11216 us | CPU   | qqq: user for 7000 us.
+  18216 us | CPU   | qqq invokes read(110).
+  18216 us | CPU   | qqq: syscall for 150 us.
+  18366 us | CACHE | Evict dirty sector 100 before loading 110
+  18366 us | FIFO  | Start WRITE(100), IRQ at 22382 us.
+  18366 us | CPU   | qqq blocked.
+  18366 us | CPU   | Run eee in syscall.
+  18366 us | CACHE | eee waits for existing READ(110)
+  18366 us | CPU   | eee blocked.
+  18366 us | CPU   | Idle for 4016 us.
+  22382 us | IRQ   | Completed WRITE(100).
+  22432 us | FIFO  | Start READ(110), IRQ at 26448 us.
+  22432 us | CPU   | Idle for 4016 us.
+  26448 us | IRQ   | Completed READ(110).
+  26448 us | CACHE | Loaded sector 110: left=[110], right=[]
+  26448 us | CPU   | qqq is ready.
+  26448 us | CPU   | eee is ready.
+  26498 us | CPU   | Run qqq in loaded.
+  26498 us | CPU   | qqq: user for 7000 us.
+  33498 us | CPU   | qqq exited.
+  33498 us | CPU   | Run eee in resume.
+  33498 us | CACHE | Hit for eee, sector 110: left=[110], right=[]
+  33498 us | CPU   | eee: user for 7000 us.
+  40498 us | CPU   | eee exited.
+  40498 us | CACHE | Release clean buffer 0 for sector 110

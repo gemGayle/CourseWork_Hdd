@@ -1,0 +1,143 @@
+      0 us | CPU   | Run yyy in new.
+      0 us | CPU   | yyy invokes read(1000).
+      0 us | CPU   | yyy: syscall for 15000 us.
+  15000 us | NLOOK | Start READ(1000), IRQ at 24032 us.
+  15000 us | CPU   | yyy blocked.
+  15000 us | CPU   | Run qqq in new.
+  15000 us | CPU   | qqq: prepare for 9032 us.
+  24032 us | IRQ   | Completed READ(1000).
+  24032 us | CACHE | Loaded sector 1000: left=[1000], right=[]
+  24032 us | CPU   | yyy is ready.
+  24082 us | CPU   | qqq: prepare for 968 us.
+  25050 us | CPU   | qqq invokes write(150).
+  25050 us | CPU   | qqq: syscall for 15000 us.
+  40050 us | NLOOK | Start READ(150), IRQ at 48092 us.
+  40050 us | CPU   | qqq blocked.
+  40050 us | CPU   | Run eee in new.
+  40050 us | CPU   | eee invokes read(3000).
+  40050 us | CPU   | eee: syscall for 8042 us.
+  48092 us | IRQ   | Completed READ(150).
+  48092 us | CACHE | Loaded sector 150: left=[150, 1000], right=[]
+  48092 us | CPU   | qqq is ready.
+  48142 us | CPU   | eee: syscall for 6958 us.
+  55100 us | NLOOK | Start READ(3000), IRQ at 64642 us.
+  55100 us | CPU   | eee blocked.
+  55100 us | CPU   | Run nnn in new.
+  55100 us | CPU   | nnn: prepare for 9542 us.
+  64642 us | IRQ   | Completed READ(3000).
+  64642 us | CACHE | Loaded sector 3000: left=[3000, 150, 1000], right=[]
+  64642 us | CPU   | eee is ready.
+  64692 us | CPU   | nnn: prepare for 458 us.
+  65150 us | CPU   | nnn invokes write(1100).
+  65150 us | CPU   | nnn: syscall for 15000 us.
+  80150 us | NLOOK | Start READ(1100), IRQ at 89192 us.
+  80150 us | CPU   | nnn blocked.
+  80150 us | CPU   | Run yyy in loaded.
+  80150 us | CPU   | yyy: user for 9042 us.
+  89192 us | IRQ   | Completed READ(1100).
+  89192 us | CACHE | Loaded sector 1100: left=[1100, 3000, 150, 1000], right=[]
+  89192 us | CPU   | nnn is ready.
+  89242 us | CPU   | yyy: user for 958 us.
+  90200 us | CPU   | yyy invokes read(1500).
+  90200 us | CPU   | yyy: syscall for 15000 us.
+ 105200 us | NLOOK | Start READ(1500), IRQ at 113732 us.
+ 105200 us | CPU   | yyy blocked.
+ 105200 us | CPU   | Run qqq in loaded.
+ 105200 us | CACHE | qqq modified sector 150: dirty.
+ 105200 us | CPU   | qqq invokes read(700).
+ 105200 us | CPU   | qqq: syscall for 8532 us.
+ 113732 us | IRQ   | Completed READ(1500).
+ 113732 us | CACHE | Loaded sector 1500: left=[1500, 1100, 3000, 150, 1000], right=[]
+ 113732 us | CPU   | yyy is ready.
+ 113782 us | CPU   | qqq: syscall for 6468 us.
+ 120250 us | NLOOK | Start READ(700), IRQ at 128792 us.
+ 120250 us | CPU   | qqq blocked.
+ 120250 us | CPU   | Run eee in loaded.
+ 120250 us | CPU   | eee: user for 8542 us.
+ 128792 us | IRQ   | Completed READ(700).
+ 128792 us | CACHE | Loaded sector 700: left=[700, 1500, 1100, 3000, 150, 1000], right=[]
+ 128792 us | CPU   | qqq is ready.
+ 128842 us | CPU   | eee: user for 1458 us.
+ 130300 us | CPU   | eee: prepare for 9950 us.
+ 140250 us | CPU   | Quantum expired for eee.
+ 140250 us | CPU   | Run nnn in loaded.
+ 140250 us | CACHE | nnn modified sector 1100: dirty.
+ 140250 us | CPU   | nnn invokes read(3100).
+ 140250 us | CPU   | nnn: syscall for 15000 us.
+ 155250 us | NLOOK | Start READ(3100), IRQ at 164792 us.
+ 155250 us | CPU   | nnn blocked.
+ 155250 us | CPU   | Run yyy in loaded.
+ 155250 us | CPU   | yyy: user for 9542 us.
+ 164792 us | IRQ   | Completed READ(3100).
+ 164792 us | CACHE | Loaded sector 3100: left=[3100, 700, 1500, 1100, 3000, 150, 1000], right=[]
+ 164792 us | CPU   | nnn is ready.
+ 164842 us | CPU   | yyy: user for 458 us.
+ 165300 us | CPU   | yyy invokes read(100).
+ 165300 us | CPU   | yyy: syscall for 15000 us.
+ 180300 us | CACHE | Evict clean sector 1000; reuse buffer 6 for sector 100
+ 180300 us | NLOOK | Start READ(100), IRQ at 188342 us.
+ 180300 us | CPU   | yyy blocked.
+ 180300 us | CPU   | Run qqq in loaded.
+ 180300 us | CPU   | qqq: user for 8042 us.
+ 188342 us | IRQ   | Completed READ(100).
+ 188342 us | CACHE | Loaded sector 100: left=[100, 3100, 700, 1500, 1100, 3000, 150], right=[]
+ 188342 us | CPU   | yyy is ready.
+ 188392 us | CPU   | qqq: user for 1958 us.
+ 190350 us | CPU   | qqq invokes read(1250).
+ 190350 us | CPU   | qqq: syscall for 15000 us.
+ 205350 us | CACHE | Evict dirty sector 150 before loading 1250
+ 205350 us | NLOOK | Start WRITE(150), IRQ at 213382 us.
+ 205350 us | CPU   | qqq blocked.
+ 205350 us | CPU   | Run eee in prepare.
+ 205350 us | CPU   | eee: prepare for 50 us.
+ 205400 us | CPU   | eee invokes write(1550).
+ 205400 us | CPU   | eee: syscall for 7982 us.
+ 213382 us | IRQ   | Completed WRITE(150).
+ 213432 us | NLOOK | Start READ(1250), IRQ at 222464 us.
+ 213432 us | CPU   | eee: syscall for 7018 us.
+ 220450 us | CACHE | Evict clean sector 3000; reuse buffer 4 for sector 1550
+ 220450 us | CPU   | eee blocked.
+ 220450 us | CPU   | Run nnn in loaded.
+ 220450 us | CPU   | nnn: user for 2014 us.
+ 222464 us | IRQ   | Completed READ(1250).
+ 222464 us | CACHE | Loaded sector 1250: left=[1250, 100, 3100, 700, 1500, 1100], right=[]
+ 222464 us | CPU   | qqq is ready.
+ 222514 us | NLOOK | Start READ(1550), IRQ at 231046 us.
+ 222514 us | CPU   | nnn: user for 7986 us.
+ 230500 us | CPU   | nnn exited.
+ 230500 us | CPU   | Run yyy in loaded.
+ 230500 us | CPU   | yyy: user for 546 us.
+ 231046 us | IRQ   | Completed READ(1550).
+ 231046 us | CACHE | Loaded sector 1550: left=[1550, 1250, 100, 3100, 700, 1500, 1100], right=[]
+ 231046 us | CPU   | eee is ready.
+ 231096 us | CPU   | yyy: user for 9454 us.
+ 240550 us | CPU   | yyy exited.
+ 240550 us | CPU   | Run qqq in loaded.
+ 240550 us | CPU   | qqq: user for 10000 us.
+ 250550 us | CPU   | qqq exited.
+ 250550 us | CPU   | Run eee in loaded.
+ 250550 us | CACHE | eee modified sector 1550: dirty.
+ 250550 us | CPU   | eee invokes read(2700).
+ 250550 us | CPU   | eee: syscall for 15000 us.
+ 265550 us | CACHE | Evict dirty sector 1100 before loading 2700
+ 265550 us | NLOOK | Start WRITE(1100), IRQ at 274082 us.
+ 265550 us | CPU   | eee blocked.
+ 265550 us | CPU   | Idle for 8532 us.
+ 274082 us | IRQ   | Completed WRITE(1100).
+ 274132 us | NLOOK | Start READ(2700), IRQ at 283664 us.
+ 274132 us | CPU   | Idle for 9532 us.
+ 283664 us | IRQ   | Completed READ(2700).
+ 283664 us | CACHE | Loaded sector 2700: left=[2700, 1550, 1250, 100, 3100, 700, 1500], right=[]
+ 283664 us | CPU   | eee is ready.
+ 283714 us | CPU   | Run eee in loaded.
+ 283714 us | CPU   | eee: user for 10000 us.
+ 293714 us | CPU   | eee exited.
+ 293714 us | CACHE | Release clean buffer 2 for sector 1500
+ 293714 us | CACHE | Release clean buffer 1 for sector 700
+ 293714 us | CACHE | Release clean buffer 0 for sector 3100
+ 293714 us | CACHE | Release clean buffer 6 for sector 100
+ 293714 us | CACHE | Release clean buffer 5 for sector 1250
+ 293714 us | CACHE | Release clean buffer 3 for sector 2700
+ 293714 us | NLOOK | Start WRITE(1550), IRQ at 302746 us.
+ 302746 us | IRQ   | Completed WRITE(1550)
+ 302796 us | CACHE | Release buffer 4 for sector 1550
