@@ -24,9 +24,10 @@ three_reads_look_1 = "three_reads_look_1.json"
 three_reads_look_2 = "three_reads_look_2.json"
 
 nlook_two_queues = "nlook_two_queues.json"
+nlook_slow_cpu = "nlook_slow_cpu.json"
 
 PROJECT_DIR = Path(__file__).resolve().parent
-SCENARIO_FILE = PROJECT_DIR / "scenarios" / nlook_two_queues
+SCENARIO_FILE = PROJECT_DIR / "scenarios" / nlook_slow_cpu
 
 def main():
     with SCENARIO_FILE.open(encoding="utf-8") as file:
