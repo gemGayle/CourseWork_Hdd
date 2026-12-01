@@ -1,0 +1,65 @@
+      0 us | CPU   | Run p1 in new.
+      0 us | CPU   | p1 invokes read(1000).
+      0 us | CPU   | p1: syscall for 150 us.
+    150 us | FIFO  | Start READ(1000), IRQ at 5166 us.
+    150 us | CPU   | p1 blocked.
+    150 us | CPU   | Run p2 in new.
+    150 us | CPU   | p2 invokes read(500).
+    150 us | CPU   | p2: syscall for 150 us.
+    300 us | CPU   | p2 blocked.
+    300 us | CPU   | Run p3 in new.
+    300 us | CPU   | p3 invokes read(2000).
+    300 us | CPU   | p3: syscall for 150 us.
+    450 us | CPU   | p3 blocked.
+    450 us | CPU   | Run p4 in new.
+    450 us | CPU   | p4 invokes read(2050).
+    450 us | CPU   | p4: syscall for 150 us.
+    600 us | CPU   | p4 blocked.
+    600 us | CPU   | Run p5 in new.
+    600 us | CPU   | p5 invokes read(100).
+    600 us | CPU   | p5: syscall for 150 us.
+    750 us | CPU   | p5 blocked.
+    750 us | CPU   | Idle for 4416 us.
+   5166 us | IRQ   | Completed READ(1000).
+   5166 us | CACHE | Loaded sector 1000: left=[1000], right=[]
+   5166 us | CPU   | p1 is ready.
+   5216 us | FIFO  | Start READ(500), IRQ at 9732 us.
+   5216 us | CPU   | Run p1 in loaded.
+   5216 us | CPU   | p1: user for 4516 us.
+   9732 us | IRQ   | Completed READ(500).
+   9732 us | CACHE | Loaded sector 500: left=[500, 1000], right=[]
+   9732 us | CPU   | p2 is ready.
+   9782 us | FIFO  | Start READ(2000), IRQ at 15298 us.
+   9782 us | CPU   | p1: user for 2484 us.
+  12266 us | CPU   | p1 exited.
+  12266 us | CPU   | Run p2 in loaded.
+  12266 us | CPU   | p2: user for 3032 us.
+  15298 us | IRQ   | Completed READ(2000).
+  15298 us | CACHE | Loaded sector 2000: left=[2000, 500, 1000], right=[]
+  15298 us | CPU   | p3 is ready.
+  15348 us | FIFO  | Start READ(2050), IRQ at 19364 us.
+  15348 us | CPU   | p2: user for 3968 us.
+  19316 us | CPU   | p2 exited.
+  19316 us | CPU   | Run p3 in loaded.
+  19316 us | CPU   | p3: user for 48 us.
+  19364 us | IRQ   | Completed READ(2050).
+  19364 us | CACHE | Loaded sector 2050: left=[2050, 2000, 500, 1000], right=[]
+  19364 us | CPU   | p4 is ready.
+  19414 us | FIFO  | Start READ(100), IRQ at 23440 us.
+  19414 us | CPU   | p3: user for 4026 us.
+  23440 us | IRQ   | Completed READ(100).
+  23440 us | CACHE | Loaded sector 100: left=[100, 2050, 2000, 500, 1000], right=[]
+  23440 us | CPU   | p5 is ready.
+  23490 us | CPU   | p3: user for 2926 us.
+  26416 us | CPU   | p3 exited.
+  26416 us | CPU   | Run p4 in loaded.
+  26416 us | CPU   | p4: user for 7000 us.
+  33416 us | CPU   | p4 exited.
+  33416 us | CPU   | Run p5 in loaded.
+  33416 us | CPU   | p5: user for 7000 us.
+  40416 us | CPU   | p5 exited.
+  40416 us | CACHE | Release clean buffer 6 for sector 1000
+  40416 us | CACHE | Release clean buffer 5 for sector 500
+  40416 us | CACHE | Release clean buffer 4 for sector 2000
+  40416 us | CACHE | Release clean buffer 3 for sector 2050
+  40416 us | CACHE | Release clean buffer 2 for sector 100
