@@ -2,7 +2,7 @@ from collections import deque
 from dataclasses import dataclass
 from cache import SegmentedLRU
 
-from disk import Disk, FifoDisk, LookDisk
+from disk import Disk, FifoDisk, LookDisk, NLookDisk
 
 @dataclass
 class Process:
@@ -29,10 +29,13 @@ def simulate(scenario: dict) -> list:
         disk = FifoDisk(config)
     elif config.strategy == "LOOK":
         disk = LookDisk(config)
+    elif config.strategy == "NLOOK":
+        disk = NLookDisk(config)
     else:
         raise ValueError(f"Unknown disk strategy: {config.strategy}")
 
-    print(f"Driver: {type(disk).__name__}, track_read_max: {config.track_read_max}")
+    # track_read_max diagnostic
+    # print(f"Driver: {type(disk).__name__}, track_read_max: {config.track_read_max}")
 
     quantum = system.get("quantum_us", 20000)
     if quantum <= 0:

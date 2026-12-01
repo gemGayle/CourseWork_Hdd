@@ -12,8 +12,9 @@ class Disk: #characteristics
     rotation_delay_us: int
     sector_access_us: int
     track_read_max: int = 1
+    nlook_queue_size: int = 1
 
-''' FIFO - block '''
+''' FIFO - class '''
 class FifoDisk: #curr state
     def __init__(self, config: Disk):
         self.config = config #json disc params
@@ -31,7 +32,10 @@ class FifoDisk: #curr state
         if not 0 <= sector < total_sectors:
             raise ValueError(f"Sector {sector} is out of range.")
 
-        self.queue.append((operation, sector))
+        self._queue_request((operation, sector))
+
+    def _queue_request(self, request):
+        self.queue.append(request)
 
     def seek_time(self, target_track: int) -> int:
         # Calc time of transition to the tracks
@@ -79,7 +83,7 @@ class FifoDisk: #curr state
 
         return operation, sector
 
-''' LOOK - block '''
+''' LOOK - class '''
 class LookDisk(FifoDisk):
     def __init__(self, config: Disk):
         super().__init__(config)
@@ -136,4 +140,35 @@ class LookDisk(FifoDisk):
             self.track_run = 1
 
         self.last_sector = sector
+        return chosen
+
+''' NLOOK - class '''
+class NLookDisk(FifoDisk):
+    def __init__(self, config: Disk):
+        super().__init__(config)
+
+        limit = config.nlook_queue_size
+        if type(limit) is not int or limit < 1:
+            raise ValueError("nlook_queue_size must be a positive integer")
+
+    def _queue_request(self, request):
+        if not self.queue or len(self.queue[-1]) == self.config.nlook_queue_size:
+            self.queue.append([])
+
+        self.queue[-1].append(request)
+
+    def next_request(self):
+        oldest = self.queue[0]
+        first_sector = self.cur_track * self.config.sectors_per_track
+
+        chosen = min(
+            oldest,
+            key=lambda req: (req[1] < first_sector, req[1])
+        )
+
+        oldest.remove(chosen)
+
+        if not oldest:
+            self.queue.popleft()
+
         return chosen

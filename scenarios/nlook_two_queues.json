@@ -1,0 +1,28 @@
+{
+  "processes": [
+    {"name": "p1", "operations": [["read", 1000]]},
+    {"name": "p2", "operations": [["read", 500]]},
+    {"name": "p3", "operations": [["read", 2000]]},
+    {"name": "p4", "operations": [["read", 2050]]},
+    {"name": "p5", "operations": [["read", 100]]}
+  ],
+  "system": {
+    "buffers": 7,
+    "right_segment_size": 2,
+    "syscall_read_us": 150,
+    "interrupt_us": 50,
+    "after_read_us": 7000,
+    "quantum_us": 20000
+  },
+  "disk": {
+    "strategy": "NLOOK",
+    "nlook_queue_size": 2,
+    "tracks": 10,
+    "sectors_per_track": 500,
+    "init_track": 0,
+    "track_seek_us": 500,
+    "rewind_seek_us": 10,
+    "rotation_delay_us": 4000,
+    "sector_access_us": 16
+  }
+}
